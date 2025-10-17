@@ -1,0 +1,2 @@
+Brief: make me a calculator using js html and css
+Checks: ['make sure it supports scientific notion']
