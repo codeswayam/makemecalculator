@@ -1,141 +1,194 @@
-/* Basic Reset & Body Styling */
-body {
+:root {
+    /* Light Mode */
+    --background-color: #f0f0f0;
+    --calculator-bg: #ffffff;
+    --display-bg: #e0e0e0;
+    --display-text: #333333;
+    --button-bg: #f8f8f8;
+    --button-text: #333333;
+    --operator-bg: #ff9500;
+    --operator-text: #ffffff;
+    --clear-bg: #d4d4d2;
+    --clear-text: #333333;
+    --equals-bg: #ff9500;
+    --equals-text: #ffffff;
+    --hover-bg: #e0e0e0;
+    --operator-hover-bg: #cc7a00;
+    --clear-hover-bg: #b5b5b4;
+    --toggle-icon-light-display: block;
+    --toggle-icon-dark-display: none;
+    --toggle-btn-bg: #e0e0e0;
+}
+
+body.dark-mode {
+    /* Dark Mode */
+    --background-color: #333333;
+    --calculator-bg: #1a1a1a;
+    --display-bg: #0d0d0d;
+    --display-text: #f0f0f0;
+    --button-bg: #3c3c3c;
+    --button-text: #f0f0f0;
+    --operator-bg: #ff9500;
+    --operator-text: #ffffff;
+    --clear-bg: #636363;
+    --clear-text: #f0f0f0;
+    --equals-bg: #ff9500;
+    --equals-text: #ffffff;
+    --hover-bg: #555555;
+    --operator-hover-bg: #cc7a00;
+    --clear-hover-bg: #7a7a7a;
+    --toggle-icon-light-display: none;
+    --toggle-icon-dark-display: block;
+    --toggle-btn-bg: #3c3c3c;
+}
+
+* {
+    box-sizing: border-box;
     margin: 0;
+    padding: 0;
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    background-color: #2c3e50; /* Dark background */
+}
+
+body {
     display: flex;
     justify-content: center;
     align-items: center;
     min-height: 100vh;
-    color: #ecf0f1;
-    overflow: hidden; /* Prevent scroll on small screens if calculator is too big */
+    background-color: var(--background-color);
+    transition: background-color 0.3s ease;
 }
 
-/* Calculator Container */
-.calculator {
-    background-color: #34495e; /* Slightly lighter dark background for calculator */
-    border-radius: 15px;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
-    width: 90%; /* Mobile-first: start with wider for small screens */
-    max-width: 400px; /* Max width for larger screens */
-    overflow: hidden;
+.calculator-container {
+    position: relative;
+    padding: 20px;
+}
+
+.theme-toggle {
+    position: absolute;
+    top: -40px; /* Adjust as needed */
+    right: 0;
+    text-align: right;
+    width: 100%;
+}
+
+#theme-toggle-btn {
+    background-color: var(--toggle-btn-bg);
+    color: var(--button-text);
+    border: none;
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    font-size: 1.2em;
+    cursor: pointer;
+    outline: none;
     display: flex;
-    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    transition: background-color 0.3s ease, color 0.3s ease;
 }
 
-/* Display Area */
+#theme-toggle-btn:hover {
+    filter: brightness(0.9);
+}
+
+#theme-toggle-btn .icon.light {
+    display: var(--toggle-icon-light-display);
+}
+
+#theme-toggle-btn .icon.dark {
+    display: var(--toggle-icon-dark-display);
+}
+
+
+.calculator {
+    background-color: var(--calculator-bg);
+    border-radius: 15px;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+    width: 320px;
+    overflow: hidden;
+    transition: background-color 0.3s ease;
+}
+
 .display {
-    background-color: #282c34; /* Even darker for display */
+    background-color: var(--display-bg);
     padding: 20px;
     text-align: right;
     word-wrap: break-word;
     word-break: break-all;
-    min-height: 80px; /* Ensure sufficient height for display */
+    border-top-left-radius: 15px;
+    border-top-right-radius: 15px;
+    min-height: 100px;
     display: flex;
     flex-direction: column;
     justify-content: space-around;
+    align-items: flex-end;
+    transition: background-color 0.3s ease;
 }
 
-.previous-operand {
-    font-size: 1.2rem;
-    color: #bdc3c7;
-    min-height: 1.2em;
+.display .previous-operand {
+    color: var(--display-text);
+    font-size: 1.2em;
+    opacity: 0.7;
+    min-height: 1.2em; /* Ensure space even when empty */
+    transition: color 0.3s ease;
 }
 
-.current-operand {
-    font-size: 2.5rem;
-    color: #ecf0f1;
-    min-height: 1.5em; /* Ensure it doesn't jump when content is small */
+.display .current-operand {
+    color: var(--display-text);
+    font-size: 2.5em;
+    font-weight: bold;
+    min-height: 2.5em; /* Ensure space even when empty */
+    transition: color 0.3s ease;
 }
 
-/* Buttons Grid */
-.buttons-grid {
+.buttons {
     display: grid;
-    grid-template-columns: repeat(4, 1fr); /* 4 columns */
-    gap: 1px; /* Small gap between buttons */
-    background-color: #34495e; /* Match calculator background */
-    padding: 1px;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1px; /* Visual separation between buttons */
+    background-color: #ccc; /* Border color for gaps */
+    padding-top: 1px;
+    padding-left: 1px;
 }
 
-.btn {
-    background-color: #4a657f; /* Default button background */
+.buttons button {
+    background-color: var(--button-bg);
+    color: var(--button-text);
     border: none;
-    padding: 15px 0;
-    font-size: 1.5rem;
-    color: #ecf0f1;
+    padding: 20px 0;
+    font-size: 1.5em;
     cursor: pointer;
-    transition: background-color 0.2s, transform 0.1s;
-    border-radius: 0; /* Remove individual button border-radius */
+    outline: none;
+    transition: background-color 0.2s ease, color 0.2s ease;
 }
 
-.btn:hover {
-    background-color: #5b7da1;
+.buttons button:hover {
+    background-color: var(--hover-bg);
 }
 
-.btn:active {
-    transform: scale(0.95);
+.buttons button.clear {
+    background-color: var(--clear-bg);
+    color: var(--clear-text);
 }
 
-/* Specific Button Styles */
-.control {
-    background-color: #e67e22; /* Orange for control buttons */
+.buttons button.clear:hover {
+    background-color: var(--clear-hover-bg);
 }
 
-.control:hover {
-    background-color: #f39c12;
+.buttons button[data-operator],
+.buttons button[data-action="percentage"],
+.buttons button[data-action="equals"] {
+    background-color: var(--operator-bg);
+    color: var(--operator-text);
 }
 
-.operator {
-    background-color: #27ae60; /* Green for operators */
+.buttons button[data-operator]:hover,
+.buttons button[data-action="percentage"]:hover,
+.buttons button[data-action="equals"]:hover {
+    background-color: var(--operator-hover-bg);
 }
 
-.operator:hover {
-    background-color: #2ecc71;
-}
-
-.equals {
-    background-color: #c0392b; /* Red for equals button */
-    grid-column: span 1; /* Ensure equals button only spans one column by default, will change later */
-}
-
-.equals:hover {
-    background-color: #e74c3c;
-}
-
-.scientific {
-    background-color: #3a536b; /* Slightly different shade for scientific buttons */
-    font-size: 1.2rem; /* Smaller font for scientific buttons */
-}
-
-.scientific:hover {
-    background-color: #4b6a8a;
-}
-
-/* Span-2 class for wider buttons like '0' and 'C' */
-.span-2 {
+.buttons button.span-two {
     grid-column: span 2;
 }
 
-/* Responsive adjustments for larger screens (optional, but good practice) */
-@media (min-width: 600px) {
-    .calculator {
-        border-radius: 20px;
-    }
-    .display {
-        padding: 30px 25px;
-        min-height: 100px;
-    }
-    .previous-operand {
-        font-size: 1.5rem;
-    }
-    .current-operand {
-        font-size: 3.5rem;
-    }
-    .btn {
-        padding: 20px 0;
-        font-size: 1.8rem;
-    }
-    .scientific {
-        font-size: 1.4rem;
-    }
-}
+/* Specific styles for buttons based on content or type if needed */
